@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .task { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 4px; }
+        .actions { margin-top: 10px; }
+        a { text-decoration: none; color: #007bff; }
+        button { background: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Task List</h1>
+    <a href="{% url 'task_create' %}">Add New Task</a>
+    <hr>
+    {% for task in tasks %}
+        <div class="task">
+            <h3>{{ task.title }} {% if task.completed %}(Completed){% endif %}</h3>
+            <p>{{ task.description }}</p>
+            <div class="actions">
+                <a href="{% url 'task_update' task.pk %}">Edit</a> | 
+                <a href="{% url 'task_delete' task.pk %}">Delete</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>No tasks found.</p>
+    {% endfor %}
+</body>
+</html>

@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    command: gunicorn --bind 0.0.0.0:8000 testproject.wsgi:application
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=1
+      - SECRET_KEY=django-insecure-58g3!-uloi8^s2vgyxlie-_(wvt(f5q%n-*!o$ymy#buon!h!g
+      - ALLOWED_HOSTS=*
